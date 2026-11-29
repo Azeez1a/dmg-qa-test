@@ -55,7 +55,7 @@ Add Safari (WebKit) and Firefox to the Playwright config. It's easy to do, but t
 
 ## Use of AI
 
-I used Claude (Anthropic's AI assistant) as a pair-programmer throughout:
+I used Claude to help tackle the task
 
 - **Planning and investigation:** mapping out the tests, working out which parts would be hardest, and writing throwaway scripts to inspect the live sites. That's how the GA4 host change, the timing of the post-consent hit and the headless banner issue were found.
 - **Code:** drafting the helpers, both test files, `playwright.config.js` and the GitHub Actions workflow, then cleaning up the code and fixing flaky runs.
