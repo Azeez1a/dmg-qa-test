@@ -1,0 +1,41 @@
+name: Playwright tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: true
+      # GitHub's servers aren't in the UK. To use a UK proxy, add these as repository secrets.
+      UK_PROXY_SERVER: ${{ secrets.UK_PROXY_SERVER }}
+      UK_PROXY_USERNAME: ${{ secrets.UK_PROXY_USERNAME }}
+      UK_PROXY_PASSWORD: ${{ secrets.UK_PROXY_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Run both suites
+        run: npx playwright test
+
+      - name: Upload report, traces and screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

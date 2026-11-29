@@ -1,0 +1,20 @@
+{
+  "name": "dmg-qa-test",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test",
+    "test:inews": "playwright test --project=inews-mobile-chrome",
+    "test:newscientist": "playwright test --project=newscientist-desktop-chrome-dark",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "license": "UNLICENSED",
+  "description": "Playwright (JS) tests: inews.co.uk GA4 consent and newscientist.com dark mode",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
