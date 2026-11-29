@@ -2,13 +2,13 @@
 const { test, expect } = require('@playwright/test');
 const { isGa4Hit, getGa4Events } = require('./helpers/ga4');
 const { consentBanner, acceptButton } = require('./helpers/consent');
-const { expectUkVisitor } = require('./helpers/geo');
+const { useUkVisitor } = require('./helpers/geo');
 
 const POLITICS_URL = 'https://inews.co.uk/category/news/politics';
 
 test.describe('inews.co.uk — GA4 page view and consent', () => {
   test.beforeEach(async ({ page }) => {
-    await expectUkVisitor(page);
+    await useUkVisitor(page);
   });
 
   test('pre-consent page_view is tagged news/politics, and the very next hit after Accept reflects consent', async ({

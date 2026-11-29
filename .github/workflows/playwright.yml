@@ -10,10 +10,9 @@ jobs:
     timeout-minutes: 20
     env:
       CI: true
-      # GitHub's servers aren't in the UK. To use a UK proxy, add these as repository secrets.
-      UK_PROXY_SERVER: ${{ secrets.UK_PROXY_SERVER }}
-      UK_PROXY_USERNAME: ${{ secrets.UK_PROXY_USERNAME }}
-      UK_PROXY_PASSWORD: ${{ secrets.UK_PROXY_PASSWORD }}
+      # GitHub's servers are in the US, so the tests tell the cookie banner we're in the
+      # UK. Everything else is live. See tests/helpers/geo.js.
+      FAKE_UK_LOCATION: true
 
     steps:
       - uses: actions/checkout@v4

@@ -10,15 +10,6 @@ const ukVisitor = {
   // Use the full Chromium browser. The cookie banner never shows up in Playwright's
   // default lightweight headless browser, so the consent steps wouldn't work.
   channel: 'chromium',
-  // Optional: send traffic through a UK proxy when running somewhere outside the UK,
-  // like GitHub's servers. See the README.
-  proxy: process.env.UK_PROXY_SERVER
-    ? {
-        server: process.env.UK_PROXY_SERVER,
-        username: process.env.UK_PROXY_USERNAME,
-        password: process.env.UK_PROXY_PASSWORD,
-      }
-    : undefined,
 };
 
 module.exports = defineConfig({

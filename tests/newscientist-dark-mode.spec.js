@@ -1,7 +1,7 @@
 // Suite 2: newscientist.com dark mode and cookie consent (desktop Chrome, device set to dark)
 const { test, expect } = require('@playwright/test');
 const { consentBanner, acceptButton } = require('./helpers/consent');
-const { expectUkVisitor } = require('./helpers/geo');
+const { useUkVisitor } = require('./helpers/geo');
 
 const HOME_URL = 'https://www.newscientist.com/';
 const STORAGE_KEY = 'colourSchemeAppearance';
@@ -11,7 +11,7 @@ const readStoredScheme = (page) =>
 
 test.describe('newscientist.com — dark mode default and light override', () => {
   test.beforeEach(async ({ page }) => {
-    await expectUkVisitor(page);
+    await useUkVisitor(page);
   });
 
   test('loads dark from the device setting, and a manual switch to light persists over a refresh', async ({
