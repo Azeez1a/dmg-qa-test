@@ -15,12 +15,12 @@ npm run test:headed     # watch them run in a browser
 npm run report          # open the test report
 ```
 
-Run from a UK internet connection. Each test checks this first.
+Run from a UK internet connection: each test checks this first. Outside the UK, run with `FAKE_UK_LOCATION=true npm test` (this is what CI does, see below).
 
 ## What's in the repo
 
 - `tests/` — the two test files
-- `tests/helpers/` — small helpers: spotting GA4 hits, finding the cookie banner, checking we're in the UK
+- `tests/helpers/` — small helpers: spotting GA4 hits, finding the cookie banner, making sure the site treats us as a UK visitor
 - `playwright.config.js` — devices, retries, timeouts, screenshots and traces on failure
 - `.github/workflows/playwright.yml` — runs both suites on every push and pull request
 
@@ -30,7 +30,14 @@ Run from a UK internet connection. Each test checks this first.
 2. **The next GA4 hit fires before the banner disappears.** So the test starts watching just before clicking Accept, then checks the banner is gone, then checks that hit.
 3. **The cookie banner doesn't show in Playwright's default headless browser.** The config uses the full Chromium browser instead (`channel: 'chromium'`).
 4. **Accessibility bug:** New Scientist's light/dark switch has no label, so screen readers just say "switch".
-5. **Location matters.** The sites check your IP address, not your language setting. GitHub's servers aren't in the UK, so CI needs a UK proxy (add `UK_PROXY_SERVER`, `UK_PROXY_USERNAME` and `UK_PROXY_PASSWORD` as repository secrets). Without one, the tests stop early with a clear message.
+5. **Location matters.** The cookie banner asks a location service where you are (inews uses `cmp.dmgmediaprivacy.co.uk/locationjson3.html`, New Scientist uses `cdn.metro.co.uk/geo/locationjson.html`), based on your IP address, not your language setting. GitHub's servers are in the US, and a US visitor gets no banner at all, so the tests can't run there as-is.
+
+## How CI handles location
+
+- **Locally**, each test first checks the site really sees a UK visitor, and stops with a clear message if not.
+- **In CI** (`FAKE_UK_LOCATION=true`), each test answers those location requests with "GB" using `page.route()`. Everything else stays live: the real site, the real banner and the real GA4 hits.
+- I checked this works before relying on it: faking "US" made the banner disappear, and faking "GB" showed the same UK banner as a real UK visit.
+- The trade-off: CI simulates a UK visitor rather than being one. Alternatives were a UK proxy (costs money, and cookie banners often block proxies) or a self-hosted runner in the UK (needs a machine that's always on).
 
 ## Relying less on live sites
 
